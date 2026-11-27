@@ -79,6 +79,11 @@ except Exception as error:
 print("\n=== USUARIOS ===")
 for usuario in usuarios:
     print(usuario)
+    # Entradas compradas y valoraciones de cada usuario
+    for entrada in usuario.entradas_compradas:
+        print(f"   - {entrada}")
+    for concierto, nota in usuario.valoraciones.items():
+        print(f"   - Valoración del {concierto}: {nota}/10")
 
 # ---------------------------------------------------------------------------
 # 5. Estadísticas de los 3 conciertos (calculadas con bucles)
@@ -114,7 +119,7 @@ for concierto in conciertos:
     if concierto_menos_vendido is None or vendidas < len(concierto_menos_vendido.entradas_vendidas):
         concierto_menos_vendido = concierto
 
-# Precio medio de todas las entradas de los 3 conciertos
+# Precio medio de todas las entradas de los 3 conciertos (recaudación total / entradas totales)
 if total_entradas > 0:
     precio_medio = recaudacion_total / total_entradas
 else:
@@ -125,7 +130,14 @@ print(f"Entradas vendidas en total: {total_entradas}")
 print(f"Entradas por tipo -> Pista: {total_pista} | Grada: {total_grada} | VIP: {total_vip}")
 print(f"Recaudación total: {recaudacion_total:.2f} €")
 print(f"Precio medio de todas las entradas: {precio_medio:.2f} €")
+
+
+def texto_entradas(numero):
+    """Devuelve '1 entrada' o 'N entradas' según el número."""
+    return "1 entrada" if numero == 1 else f"{numero} entradas"
+
+
 print(f"Concierto con más entradas vendidas: {concierto_mas_vendido} "
-      f"({len(concierto_mas_vendido.entradas_vendidas)} entradas)")
+      f"({texto_entradas(len(concierto_mas_vendido.entradas_vendidas))})")
 print(f"Concierto con menos entradas vendidas: {concierto_menos_vendido} "
-      f"({len(concierto_menos_vendido.entradas_vendidas)} entradas)")
+      f"({texto_entradas(len(concierto_menos_vendido.entradas_vendidas))})")
